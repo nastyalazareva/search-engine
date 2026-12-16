@@ -23,7 +23,8 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(nlohmann_json)
 
-add_library(search_lib src/excel_reader.cpp src/json_reader.cpp src/csv_reader.cpp src/tokenizer.cpp src/relevance.cpp)
+add_library(search_lib src/excel_reader.cpp src/json_reader.cpp src/csv_reader.cpp src/tokenizer.cpp src/relevance.cpp
+src/make_reader.cpp)
 target_include_directories(search_lib PUBLIC include)
 target_link_libraries(search_lib
     PRIVATE

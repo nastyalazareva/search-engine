@@ -1,12 +1,14 @@
 #include "relevance.hpp"
 #include <string>
+#include <set>
 int relev(const Document& doc, std::string text){
-    std::vector<std::string> tok = tokenize(text);
+    std::vector<std::string> tok1 = tokenize(text);
     int s = 0;
     std::vector<std::string> d = tokenize(doc.content);
-    for (std::size_t i = 0; i < tok.size(); ++i){
-        for (std::size_t j = 0; j < d.size(); ++j){
-            if (d[j] == tok[i]){
+    std::set<std::string> tok(tok1.begin(), tok1.end());
+    for (const std::string& i: d){
+        for (const std::string& j: tok){
+            if (i == j){
                 s += 1;
             }
         }
