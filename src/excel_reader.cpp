@@ -14,7 +14,6 @@ std::vector<Document> ExcelReader::read(const std::filesystem::path& path) const
     int titleCol = -1;
     int contentCol = -1;
 
-    // Ищем колонки по заголовкам
     for (uint16_t col = 1; col <= sheet.columnCount(); ++col) {
         std::string header = sheet.cell(1, col).value().get<std::string>();
         if (header == "title") {
@@ -31,7 +30,6 @@ std::vector<Document> ExcelReader::read(const std::filesystem::path& path) const
         );
     }
 
-    // Читаем документы, начиная со второй строки
     for (uint32_t row = 2; row <= sheet.rowCount(); ++row) {
         Document doc;
 

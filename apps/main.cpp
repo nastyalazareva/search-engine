@@ -1,16 +1,10 @@
 #include "document.hpp"
+#include "tokenizer.hpp"
 #include <iostream>
+#include "relevance.hpp"
 
 int main() {
-    JsonReader reader;
-
-    auto documents = reader.read("data/pets.json");
-
-    for (const auto& doc : documents) {
-        std::cout << "Title: " << doc.name << '\n';
-        std::cout << "Content: " << doc.content << '\n';
-        std::cout << "File: " << doc.path << "\n\n";
-    }
-
-    return 0;
+    JsonReader json;
+    auto s = json.read("./data/pets.json");
+    std::cout << relev(s[0], "cat milk");
 }
