@@ -2,14 +2,25 @@
 #include "tokenizer.hpp"
 #include <iostream>
 #include "relevance.hpp"
+#include "parseline.hpp"
 
-int main() {
-    std::unique_ptr<DocumentReader> reader = makeReader("./data/pets.xlsx");
-    std::cout << reader->read("./data/pets.xlsx")[0].content << std::endl;
-    std::unique_ptr<DocumentReader> reader2 = makeReader("./data/pets.csv");
-    std::cout << reader2->read("./data/pets.csv")[0].content << std::endl;
-    std::unique_ptr<DocumentReader> reader3 = makeReader("./data/pets.json");
-    std::cout << reader3->read("./data/pets.json")[0].content << std::endl;
-    std::unique_ptr<DocumentReader> reader4 = makeReader("./data/pets.txt");
-    std::cout << reader4->read("./data/pets.txt")[0].content << std::endl;
+int main(int argc, char* argv[]) {
+    try{
+        Parse p(argc, argv);
+        std::cout << "Files: \n";
+        for (std::size_t i = 0; i < p.docs.size(); ++i){
+            std::cout << p.docs[i] << std::endl;
+        }
+        std::cout << "Query: " << p.line << std::endl;
+        if (p.top != -1){
+            std::cout << "Top: " << p.top << std::endl;
+        }
+        else{
+            std::cout << "No top" << std::endl;
+        }
+    }
+    catch(const std::exception& e){
+        std::cerr << "error: " << e.what() << std::endl;
+        return 1;
+    }
 }

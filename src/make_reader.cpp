@@ -12,6 +12,6 @@ std::unique_ptr<DocumentReader> makeReader(const std::filesystem::path& path){
         return std::make_unique<ExcelReader>();
     }
     else{
-        throw std::runtime_error(path.string() + "is not csv/json/xlsx");
+        throw std::runtime_error(path.string() + " is not csv/json/xlsx");
     }
 }
