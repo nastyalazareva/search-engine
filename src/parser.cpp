@@ -9,7 +9,7 @@ Parse::Parse(int argc, char* argv[]){
         if (commands[i] == "--docs"){
             ++i;
             while (i < argc && commands[i].substr(0, 2) != "--"){
-                docs.push_back(argv[i]);
+                files.push_back(argv[i]);
                 ++i;
             }
         }
@@ -39,7 +39,7 @@ Parse::Parse(int argc, char* argv[]){
             throw std::runtime_error("Unknown argument " + commands[i]);
         }
     }
-    if (docs.size() == 0){
+    if (files.size() == 0){
         throw std::runtime_error("No files");
     }
     if (line.size() == 0){

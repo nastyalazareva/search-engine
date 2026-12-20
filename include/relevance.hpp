@@ -2,5 +2,15 @@
 #include <string>
 #include "document.hpp"
 #include "tokenizer.hpp"
-
-int relev(const Document& doc, std::string text);
+struct Out{
+    std::vector<std::pair<std::string, int>> words;
+    int all_tok = 0;
+    int sum() const{
+        int s = 0;
+        for (const auto& p: words){
+            s += p.second;
+        }
+        return s;
+    }
+};
+Out relev(const Document& doc, std::string text);
