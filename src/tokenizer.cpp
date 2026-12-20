@@ -1,4 +1,5 @@
 #include "tokenizer.hpp"
+#include <cctype>
 std::vector<std::string> tokenize(const std::string& text){
     std::vector<std::string> ans;
     std::string a = "";
