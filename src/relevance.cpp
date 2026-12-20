@@ -1,13 +1,12 @@
 #include "relevance.hpp"
 #include <string>
-#include <set>
 #include <unordered_map>
 #include <algorithm>
-Out relev(const Document& doc, std::string text){
+Out relev(const Document& doc, const std::vector<std::string>& text){
     Out out;
     std::vector<std::string> tok;
-    for (const std::string& w: tokenize(text)){
-        if (std::find(tok.begin(), tok.end(), w) == tok.end()){
+    for (const std::string& w: text){
+        if (w != "" && std::find(tok.begin(), tok.end(), w) == tok.end()){
             tok.push_back(w);
         }
     }
@@ -22,7 +21,7 @@ Out relev(const Document& doc, std::string text){
         }
     }
     for (const std::string& s: tok){
-        out.words.push_back(make_pair(s, sl[s]));
+        out.words.push_back(std::make_pair(s, sl[s]));
     }
     return out;
 }

@@ -13,4 +13,4 @@ struct Out{
         return s;
     }
 };
-Out relev(const Document& doc, std::string text);
+Out relev(const Document& doc, const std::vector<std::string>& text);
