@@ -7,6 +7,9 @@ struct Document{
     std::string name, content;
     std::filesystem::path path;
 };
+inline bool operator==(const Document& d1, const Document& d2) {
+    return d1.name == d2.name && d1.content == d2.content && d1.path == d2.path;
+}
 class DocumentReader {
     public:
         virtual ~DocumentReader() = default;

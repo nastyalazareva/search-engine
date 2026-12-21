@@ -43,3 +43,5 @@ target_link_libraries(search_lib
 )
 target_compile_options(search_lib PRIVATE -Wall -Wextra)
 add_subdirectory(apps)
+enable_testing()
+add_subdirectory(tests)

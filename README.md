@@ -28,3 +28,13 @@ cmake --build build
 4. Добавить `src/tsv_reader.cpp` в `add_library` в `CMakeLists.txt`.
 
 Поиск, спеллчекер и вывод при этом не меняются.
+
+## Тесты
+
+Юнит-тесты лежат в `tests/` и проверяют токенизатор, релевантность, ридеры, выбор ридера по расширению, спеллчекер и разбор аргументов.
+
+```
+cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-debug
+ctest --test-dir build-debug --output-on-failure
+```
